@@ -22,7 +22,7 @@ import {
 } from "@/data/seed";
 import { evaluateConnectivity, type ConnectivityResult } from "@/engine/graph";
 import { evaluateVillage, severityRank, severityOf } from "@/engine/risk";
-import { scenarioSignals } from "@/engine/scenarios";
+import { getScenario, scenarioSignals } from "@/engine/scenarios";
 import type {
   Alert,
   AlertStatus,
@@ -143,7 +143,7 @@ function deriveSensors(signalsFor: (villageId: string) => ReturnType<typeof scen
       "GNSS Displacement": [3, 8],
       "Water Level Gauge": [1.0, 2.0],
     };
-    const [warn, crit] = thresholds[s.type];
+    const [warn, crit] = thresholds[s.type] ?? [Infinity, Infinity];
     const status = value >= crit ? "CRITICAL" : value >= warn ? "ELEVATED" : "NORMAL";
     return { ...s, value, status };
   });
@@ -315,11 +315,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   }, [state.scenario, state.reports, state.roadOverrides, state.alerts, state.autoAlertStatus]);
 
   const setScenario = useCallback((id: ScenarioId) => {
-    setState((s) => {
-      const sc = id === "LIVE" ? null : (require: never) => null;
-      void sc;
-      return { ...s, scenario: id, roadOverrides: scenarioRoadOverrides(id) };
-    });
+    setState((s) => ({ ...s, scenario: id, roadOverrides: scenarioRoadOverrides(id) }));
   }, []);
 
   const setRoadStatus = useCallback((roadId: string, status: RoadStatus) => {
@@ -451,8 +447,6 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
 function scenarioRoadOverrides(id: ScenarioId): Record<string, RoadStatus> {
   if (id === "LIVE") return {};
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { getScenario } = require("@/engine/scenarios") as typeof import("@/engine/scenarios");
   return { ...(getScenario(id)?.roadOverrides ?? {}) };
 }
 
