@@ -332,20 +332,17 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   const addReport = useCallback(
     (r: Omit<CitizenReport, "id" | "timestamp" | "syncStatus">) => {
-      let created!: CitizenReport;
-      setState((s) => {
-        const n = s.reportCounter + 1;
-        created = {
-          ...r,
-          id: `GR-CR-0${n}`,
-          timestamp: DEMO_NOW,
-          syncStatus: s.online ? "SYNCED" : "OFFLINE_CAPTURED",
-        };
-        return { ...s, reportCounter: n, reports: [created, ...s.reports] };
-      });
+      const n = state.reportCounter + 1;
+      const created: CitizenReport = {
+        ...r,
+        id: `GR-CR-0${n}`,
+        timestamp: DEMO_NOW,
+        syncStatus: state.online ? "SYNCED" : "OFFLINE_CAPTURED",
+      };
+      setState((s) => ({ ...s, reportCounter: n, reports: [created, ...s.reports] }));
       return created;
     },
-    [],
+    [state.reportCounter, state.online],
   );
 
   const syncReports = useCallback(() => {
