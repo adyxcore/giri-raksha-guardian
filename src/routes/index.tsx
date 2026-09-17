@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Area,
-  AreaChart,
+  ComposedChart,
   CartesianGrid,
   Line,
   ResponsiveContainer,
@@ -155,7 +155,7 @@ function Overview() {
         <Panel title="C · Rainfall & Risk Trend (24 h)" subtitle="Synthetic district aggregate">
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={trend} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
+              <ComposedChart data={trend} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
                 <defs>
                   <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#4d8fe0" stopOpacity={0.5} />
@@ -175,8 +175,8 @@ function Overview() {
                   stroke="#4d8fe0"
                   fill="url(#g1)"
                 />
-                <Line type="monotone" dataKey="risk" name="Mean risk" stroke="#e8863a" dot={false} strokeWidth={2} />
-              </AreaChart>
+                <Line type="monotone" dataKey="risk" name="Mean risk" stroke="#e8863a" dot={false} strokeWidth={2} isAnimationActive={false} />
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
         </Panel>
