@@ -67,7 +67,7 @@ function FieldOps() {
     const created = addReport({
       reporterType: form.reporterType,
       type: form.type,
-      locationId: form.locationId,
+      locationId,
       location: village.village.name,
       severity: form.severity,
       description: form.description.trim() || `${form.type} reported at ${village.village.name}.`,
