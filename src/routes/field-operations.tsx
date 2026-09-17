@@ -60,7 +60,10 @@ function FieldOps() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const village = villageViews.find((v) => v.village.id === form.locationId)!;
+    const view = villageViews.find((v) => v.village.id === form.locationId) ?? villageViews[0];
+    if (!view) return;
+    const village = view;
+    const locationId = village.village.id;
     const created = addReport({
       reporterType: form.reporterType,
       type: form.type,
