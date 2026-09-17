@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiInsightsRouteImport } from './routes/ai-insights'
 import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as FieldOperationsRouteImport } from './routes/field-operations'
 import { Route as IncidentsRouteImport } from './routes/incidents'
 import { Route as RiskMapRouteImport } from './routes/risk-map'
 
@@ -19,9 +21,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiInsightsRoute = AiInsightsRouteImport.update({
+  id: '/ai-insights',
+  path: '/ai-insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AlertsRoute = AlertsRouteImport.update({
   id: '/alerts',
   path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FieldOperationsRoute = FieldOperationsRouteImport.update({
+  id: '/field-operations',
+  path: '/field-operations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IncidentsRoute = IncidentsRouteImport.update({
@@ -37,34 +49,61 @@ const RiskMapRoute = RiskMapRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-insights': typeof AiInsightsRoute
   '/alerts': typeof AlertsRoute
+  '/field-operations': typeof FieldOperationsRoute
   '/incidents': typeof IncidentsRoute
   '/risk-map': typeof RiskMapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-insights': typeof AiInsightsRoute
   '/alerts': typeof AlertsRoute
+  '/field-operations': typeof FieldOperationsRoute
   '/incidents': typeof IncidentsRoute
   '/risk-map': typeof RiskMapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-insights': typeof AiInsightsRoute
   '/alerts': typeof AlertsRoute
+  '/field-operations': typeof FieldOperationsRoute
   '/incidents': typeof IncidentsRoute
   '/risk-map': typeof RiskMapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/alerts' | '/incidents' | '/risk-map'
+  fullPaths:
+    | '/'
+    | '/ai-insights'
+    | '/alerts'
+    | '/field-operations'
+    | '/incidents'
+    | '/risk-map'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/alerts' | '/incidents' | '/risk-map'
-  id: '__root__' | '/' | '/alerts' | '/incidents' | '/risk-map'
+  to:
+    | '/'
+    | '/ai-insights'
+    | '/alerts'
+    | '/field-operations'
+    | '/incidents'
+    | '/risk-map'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-insights'
+    | '/alerts'
+    | '/field-operations'
+    | '/incidents'
+    | '/risk-map'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiInsightsRoute: typeof AiInsightsRoute
   AlertsRoute: typeof AlertsRoute
+  FieldOperationsRoute: typeof FieldOperationsRoute
   IncidentsRoute: typeof IncidentsRoute
   RiskMapRoute: typeof RiskMapRoute
 }
@@ -78,11 +117,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-insights': {
+      id: '/ai-insights'
+      path: '/ai-insights'
+      fullPath: '/ai-insights'
+      preLoaderRoute: typeof AiInsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/alerts': {
       id: '/alerts'
       path: '/alerts'
       fullPath: '/alerts'
       preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/field-operations': {
+      id: '/field-operations'
+      path: '/field-operations'
+      fullPath: '/field-operations'
+      preLoaderRoute: typeof FieldOperationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/incidents': {
@@ -104,7 +157,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiInsightsRoute: AiInsightsRoute,
   AlertsRoute: AlertsRoute,
+  FieldOperationsRoute: FieldOperationsRoute,
   IncidentsRoute: IncidentsRoute,
   RiskMapRoute: RiskMapRoute,
 }
