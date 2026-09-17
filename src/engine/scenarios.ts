@@ -145,14 +145,14 @@ export const scenarios: ScenarioDef[] = [
   },
 ];
 
-export const getScenario = (id: ScenarioId) => scenarios.find((s) => s.id === id)!;
+export const getScenario = (id: ScenarioId) => scenarios.find((s) => s.id === id);
 
 export function scenarioSignals(scenarioId: ScenarioId, village: Village): Signals {
   const sc = getScenario(scenarioId);
+  if (!sc) return village.signals; // LIVE: unmodified baseline demo feed
   if (sc.id === "NORMAL") return sc.transform(village.signals, false);
   const focused = sc.focus.includes(village.id);
   return sc.transform(village.signals, focused);
 }
 
-/** Baseline = current observed state before any scenario is applied. */
-export const BASELINE: ScenarioId = "HEAVY_RAIN";
+export const LIVE_LABEL = "Live baseline feed (simulated)";

@@ -145,6 +145,7 @@ export interface HistoricalRecord {
 }
 
 export type ScenarioId =
+  | "LIVE"
   | "NORMAL"
   | "HEAVY_RAIN"
   | "EXTREME_RAIN"
