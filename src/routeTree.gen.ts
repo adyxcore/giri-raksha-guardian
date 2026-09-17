@@ -14,7 +14,9 @@ import { Route as AiInsightsRouteImport } from './routes/ai-insights'
 import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as FieldOperationsRouteImport } from './routes/field-operations'
 import { Route as IncidentsRouteImport } from './routes/incidents'
+import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as RiskMapRouteImport } from './routes/risk-map'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,9 +43,19 @@ const IncidentsRoute = IncidentsRouteImport.update({
   path: '/incidents',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RiskMapRoute = RiskMapRouteImport.update({
   id: '/risk-map',
   path: '/risk-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -53,7 +65,9 @@ export interface FileRoutesByFullPath {
   '/alerts': typeof AlertsRoute
   '/field-operations': typeof FieldOperationsRoute
   '/incidents': typeof IncidentsRoute
+  '/reports': typeof ReportsRoute
   '/risk-map': typeof RiskMapRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,7 +75,9 @@ export interface FileRoutesByTo {
   '/alerts': typeof AlertsRoute
   '/field-operations': typeof FieldOperationsRoute
   '/incidents': typeof IncidentsRoute
+  '/reports': typeof ReportsRoute
   '/risk-map': typeof RiskMapRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,7 +86,9 @@ export interface FileRoutesById {
   '/alerts': typeof AlertsRoute
   '/field-operations': typeof FieldOperationsRoute
   '/incidents': typeof IncidentsRoute
+  '/reports': typeof ReportsRoute
   '/risk-map': typeof RiskMapRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -80,7 +98,9 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/field-operations'
     | '/incidents'
+    | '/reports'
     | '/risk-map'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -88,7 +108,9 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/field-operations'
     | '/incidents'
+    | '/reports'
     | '/risk-map'
+    | '/settings'
   id:
     | '__root__'
     | '/'
@@ -96,7 +118,9 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/field-operations'
     | '/incidents'
+    | '/reports'
     | '/risk-map'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -105,7 +129,9 @@ export interface RootRouteChildren {
   AlertsRoute: typeof AlertsRoute
   FieldOperationsRoute: typeof FieldOperationsRoute
   IncidentsRoute: typeof IncidentsRoute
+  ReportsRoute: typeof ReportsRoute
   RiskMapRoute: typeof RiskMapRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -145,11 +171,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IncidentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/risk-map': {
       id: '/risk-map'
       path: '/risk-map'
       fullPath: '/risk-map'
       preLoaderRoute: typeof RiskMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -161,7 +201,9 @@ const rootRouteChildren: RootRouteChildren = {
   AlertsRoute: AlertsRoute,
   FieldOperationsRoute: FieldOperationsRoute,
   IncidentsRoute: IncidentsRoute,
+  ReportsRoute: ReportsRoute,
   RiskMapRoute: RiskMapRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
