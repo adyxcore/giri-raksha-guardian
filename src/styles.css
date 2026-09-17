@@ -115,6 +115,10 @@
 }
 
 /* Leaflet dark alignment */
+.leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.82) contrast(0.95);
+}
+
 .leaflet-container {
   background: oklch(0.22 0.03 257);
   font-family: var(--font-sans);
