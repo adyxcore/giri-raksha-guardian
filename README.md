@@ -1,1910 +1,354 @@
-# Giri Sentinel
+<div align="center">
 
-============================================================
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2a1d,40:2f6f4f,75:c9d6c0,100:e8a23a&height=270&section=header&text=GIRI-RAKSHA&fontSize=72&fontColor=f4f1e6&animation=fadeIn&fontAlignY=38&desc=%E0%A4%97%E0%A4%BF%E0%A4%B0%E0%A4%BF%20%C2%B7%20mountain%20%20%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%C2%B7%20protection&descAlignY=60&descSize=21&descColor=f4f1e6" width="100%" />
 
-PROJECT: GIRI-RAKSHA
+<a href="#">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1100&color=E8A23A&center=true&vCenter=true&width=780&lines=%E2%9B%B0%EF%B8%8F+Rain%2C+soil%2C+slope%2C+river%2C+reports+%E2%86%92+one+risk+score;%F0%9F%9F%A6+BLUE+%E2%86%92+%F0%9F%9F%A8+YELLOW+%E2%86%92+%F0%9F%9F%A7+ORANGE+%E2%86%92+%F0%9F%9F%A5+RED;%F0%9F%9B%A3%EF%B8%8F+Block+a+road.+Watch+a+village+become+isolated.;%F0%9F%93%A1+Early+warning%2C+then+field+action;%E2%9C%85+Honest+about+what+is+real+and+what+is+simulated" alt="typing animation" />
+</a>
 
-AI-BASED EARLY WARNING & LANDSLIDE RISK MONITORING SYSTEM
+<br/><br/>
 
-FOR THE NORTH EASTERN REGION
+![SIH](https://img.shields.io/badge/Smart%20India%20Hackathon-Prototype-E8A23A?style=for-the-badge&labelColor=0f2a1d)
+![Region](https://img.shields.io/badge/Region-North%20East%20India-2F6F4F?style=for-the-badge)
+![Mode](https://img.shields.io/badge/Mode-No--login%20demo-1F6FB2?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Simulated%20%2B%20OGD%20reference-8A5A2B?style=for-the-badge)
+![Built with](https://img.shields.io/badge/Built%20with-Lovable-FF3E8A?style=for-the-badge)
 
-============================================================
+**[⛰️ Problem](#️-the-problem)** &nbsp;•&nbsp; **[🧭 Architecture](#-four-layers-one-picture)** &nbsp;•&nbsp; **[🧮 Risk Engine](#-the-risk-engine)** &nbsp;•&nbsp; **[🛣️ Isolation](#️-village-isolation)** &nbsp;•&nbsp; **[🎬 Demo](#-the-3-minute-demo)** &nbsp;•&nbsp; **[🚀 Run It](#-run-it)**
 
-ROLE
+<br/>
 
-============================================================
+### 🌐 **[Open the live app → giri-raksha-guardian.lovable.app](https://giri-raksha-guardian.lovable.app)**
 
-Act as a combination of:
+</div>
 
-1. Senior disaster-management software architect
+<br/>
 
-2. Senior GIS/product engineer
+```text
+                          ▲
+                         ╱ ╲              ▲
+                ▲       ╱   ╲            ╱ ╲        ▲
+               ╱ ╲     ╱  ·  ╲    ▲     ╱   ╲      ╱ ╲
+          ▲   ╱   ╲___╱  ···  ╲__╱ ╲___╱     ╲____╱   ╲   ▲
+         ╱ ╲_╱  ~ ~ contour lines of risk ~ ~           ╲_╱ ╲
+   ─────────────────────────────────────────────────────────────
+     village ● ─────── road R-17 ───✕─── ● junction ──── ● HQ
+        │                  blocked              │
+     ISOLATED                                CONNECTED
+```
 
-3. Senior AI/ML engineer
+<br/>
 
-4. Senior UI/UX designer
+## ⛰️ The Problem
 
-5. Senior SIH hackathon evaluator
+In the hills of North East India, a single stretch of rain can loosen a slope, swell a stream and cut the **one road** a village depends on. The warning signs exist (rainfall, wet soil, creeping ground, rising water, a neighbour's phone call), but they live in different places and nobody sees them together.
 
-Your task is to build a lightweight but highly realistic
+**Giri-Raksha** brings them into one **district control-room dashboard**. It scores the risk, draws it on a map, finds which villages have been cut off, raises the alert and says what the field team should do next.
 
-Minimum Viable Product (MVP) of Giri-Raksha.
+> **The loop it demonstrates:** data → risk analysis → map → early warning → alert cascade → road connectivity → village isolation → field action.
 
-This is an SIH prototype.
+<br/>
 
-The objective is NOT to build the complete production system.
+## ✅ Honest by Design
 
-The objective is to demonstrate that the proposed system can
+This is a **hackathon prototype**, and it says so on screen: **"SIH prototype · No-login demonstration mode"**. Nothing here pretends to be a live government system.
 
-actually collect/represent multiple risk signals, calculate
+| What you see | What it really is |
+|:--|:--|
+| 🌧️ Rainfall and soil-moisture history | **REAL REFERENCE DATA**: Open Government Data Platform India (data.gov.in) and IMD datasets, labelled as historical, never as live |
+| 📟 Rain gauges, tiltmeters, GNSS, water-level sensors | **SIMULATED DEMO DATA**: tagged "Simulated sensor feed" |
+| 📱 Village alerts | **SIMULATED SMS**: labelled as such, no real messages are sent |
+| 🧑‍✈️ Operator "Aditi Chhetri" | **Simulated identity**: there is no login and no authentication |
+| 🛰️ Satellite layer (L1) | Represented in the architecture, **not** a live feed |
+| 🧮 Risk score | A **transparent weighted formula**, not a trained ML model |
 
-risk, visualize vulnerable locations, detect road/village
+<br/>
 
-isolation, generate alerts, and recommend actions.
+## 🧭 Four Layers, One Picture
 
-The prototype must feel like a real government disaster
+```mermaid
+flowchart TD
+    L0["🧑‍🌾 <b>L0 · Community Sentinel</b><br/>citizen and field reports"]
+    L1["🛰️ <b>L1 · Wide-Area Screening</b><br/>satellite-scale context"]
+    L2["📟 <b>L2 · Instrumented Sites</b><br/>rain, soil, tilt, GNSS, water level"]
+    L3["🧠 <b>L3 · Fusion, Alerts, Dashboard</b><br/>risk engine, map, alerts, actions"]
 
-operations dashboard rather than a generic AI dashboard.
+    L0 --> L3
+    L1 --> L3
+    L2 --> L3
 
-============================================================
+    style L0 fill:#2f6f4f,color:#f4f1e6,stroke:#0f2a1d
+    style L1 fill:#1f6fb2,color:#f4f1e6,stroke:#0f2a1d
+    style L2 fill:#8a5a2b,color:#f4f1e6,stroke:#0f2a1d
+    style L3 fill:#e8a23a,color:#0f2a1d,stroke:#0f2a1d
+```
 
-CORE PROBLEM
+For this MVP, the physical and external parts (L1 and L2, plus government integrations) are **simulated in software** and labelled that way.
 
-============================================================
+<br/>
 
-Giri-Raksha addresses landslides, flash floods, road blockages,
+## 🗺️ Eight Screens
 
-slope failures and resulting village isolation in the
+<table>
+<tr>
+<td width="50%" valign="top">
 
-North Eastern Region of India.
+### 📊 Overview
+Six KPI cards (active alerts, critical zones, villages and roads at risk, isolated villages, active sensors) computed from the dataset. It answers one question: **what needs action right now?**
 
-The system combines:
+</td>
+<td width="50%" valign="top">
 
-- Rainfall
+### 🗺️ Risk Map
+A live **Leaflet + OpenStreetMap** map of villages, roads, sensors, reports and risk zones. Click a zone for its score, readings, drivers and recommended action.
 
-- Soil moisture
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-- Ground movement
+### 🚨 Alerts
+Each alert has an ID, severity, location, trigger, affected villages, recommended action and a status you can change: **Active → Acknowledged → Resolved**.
 
-- Water level / rise rate
+</td>
+<td width="50%" valign="top">
 
-- Citizen/field reports
+### 📋 Incidents
+Track incidents, resolve them out of the active queue and keep the history.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧑‍🔧 Field Operations
+Citizen and field **report form** (works offline-first) plus the recommended response: verify the site, alert the village, prepare evacuation, inspect the road, pre-position a team.
+
+</td>
+<td width="50%" valign="top">
 
-- Geographic road and village data
+### 🧠 AI Insights
+**Explainable risk analysis**: which signals drove the score, in plain language. No invented accuracy numbers.
 
-to identify risk early and support operational decisions.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-The real architecture uses four layers:
+### 🧾 Reports
+Risk summary, alert history, affected villages, road status and sensor anomalies, with **Export Demo Report**.
+
+</td>
+<td width="50%" valign="top">
+
+### ⚙️ Settings
+Demo controls and the **Data Sources** panel that separates real reference data from simulated data.
 
-L0 — Community Sentinel
+</td>
+</tr>
+</table>
+
+<br/>
+
+## 🧮 The Risk Engine
+
+No black box. Five signals are normalised to **0–100** and combined with fixed, visible weights:
+
+```text
+risk_score =  rainfall   × 0.30
+           +  soil       × 0.20
+           +  movement   × 0.25
+           +  water      × 0.15
+           +  reports    × 0.10
+```
 
-L1 — Wide-Area Satellite Screening
+```mermaid
+pie showData title How each signal counts toward the score
+    "Rainfall" : 30
+    "Ground movement" : 25
+    "Soil moisture" : 20
+    "Water level and rise" : 15
+    "Citizen and field reports" : 10
+```
+
+| Score | Level | |
+|:-:|:--|:--|
+| 0 to 24 | **BLUE** | 🟦 Normal |
+| 25 to 49 | **YELLOW** | 🟨 Watch |
+| 50 to 74 | **ORANGE** | 🟧 High |
+| 75 to 100 | **RED** | 🟥 Critical |
+
+Severity is never shown by color alone. It always comes with **icon + text + status**.
+
+### 🪨 Two engines, not one muddy score
 
-L2 — Instrumented High-Risk Sites
+| 🪨 Landslide engine | 🌊 Flash-flood engine |
+|:--|:--|
+| Rainfall intensity and duration | Rainfall |
+| Soil moisture | Water level |
+| Ground displacement | Water-level **rise rate** |
+| Historical site risk | Catchment risk |
+| → score + severity | → score + severity |
 
-L3 — AI Fusion, Alerts & Dashboard
+<br/>
 
-For this MVP, software simulation is acceptable for components
+## 🛣️ Village Isolation
 
-that require physical sensors, satellite feeds or government
+The signature feature. The road network is a **graph**: villages, junctions, the district HQ and the hospital are nodes, and road segments are edges. Block a road and a **reachability check** (BFS) asks every village one question: *can you still reach HQ or the hospital?* No path means **ISOLATED**. The label is computed, never hardcoded.
 
-integrations.
+```mermaid
+flowchart LR
+    V1(["🏘️ Nongriat"]) -- "R-17 ❌ BLOCKED" --- J1{{"Junction"}}
+    J1 --- V2(["🏘️ Village B"])
+    J1 --- HQ[["🏛️ District HQ"]]
+    HQ --- H[["🏥 Hospital"]]
+
+    style V1 fill:#c0392b,color:#ffffff,stroke:#0f2a1d
+    style J1 fill:#c9d6c0,color:#0f2a1d,stroke:#0f2a1d
+    style V2 fill:#2f6f4f,color:#f4f1e6,stroke:#0f2a1d
+    style HQ fill:#e8a23a,color:#0f2a1d,stroke:#0f2a1d
+    style H fill:#e8a23a,color:#0f2a1d,stroke:#0f2a1d
+```
 
-NEVER falsely claim that simulated hardware or live government
+```text
+Village : Nongriat
+Status  : ISOLATED
+Reason  : Only connecting road segment R-17 is blocked.
+Route   : none detected
+Action  : deploy field team, establish emergency communication
+```
 
-integrations are actually operational.
+| Status | Meaning |
+|:--|:--|
+| ✅ **CONNECTED** | A path to HQ or the hospital exists |
+| ⚠️ **AT RISK** | A road on the path is critically risky |
+| ⛔ **ISOLATED** | No path remains |
 
-============================================================
+<br/>
 
-ABSOLUTE MVP PRINCIPLE
+## 🎛️ The Scenario Simulator
 
-============================================================
+Pick a scenario and the **whole system** responds: sensors, risk scores, map severity, alert count, affected villages, road status, response priority and recommended action all update together, not just a line of text.
 
-BUILD LESS, BUT MAKE EVERY DEMONSTRATED FEATURE WORK.
+| Scenario | What changes |
+|:--|:--|
+| 🌤️ **Normal Day** | Mostly blue and yellow, no critical alerts, villages connected |
+| 🌧️ **Heavy Rainfall** | Rainfall climbs, zones move to yellow or orange |
+| ⛈️ **Extreme Rainfall** | Rainfall and soil moisture spike, a **critical alert** is created, a road is flagged |
+| 🪨 **Landslide Warning** | Ground movement rises, orange or red zones, road **AT RISK** |
+| 🌊 **Flash Flood** | Water level and rise rate climb, the flood engine triggers |
+| 🚧 **Road Blockage + Isolation** | A road goes **BLOCKED**, reachability runs, a village is **ISOLATED** |
 
-Do not create 30 fake features.
+<br/>
 
-Create approximately 7–9 highly polished operational modules.
+## 📡 The Alert Cascade
 
-Every important button should perform a visible action.
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as 🏛️ State Authority
+    participant D as 🖥️ District Control Room
+    participant B as 🏘️ Block / Panchayat
+    participant V as 🧑‍🌾 Village Volunteer
 
-Every displayed number should originate from the demo dataset
+    S->>D: alert dispatched (simulated)
+    D->>B: field verification requested
+    B->>V: village notification queued (SIMULATED SMS)
+```
 
-or deterministic calculation.
+<br/>
 
-Avoid empty charts, placeholder cards, "coming soon" screens,
+## 🎬 The 3-Minute Demo
 
-dummy lorem ipsum text, or non-functional controls.
+| Step | Do this | You should see |
+|:-:|:--|:--|
+| **1** | Open the app | Overview opens directly: risk, map, alerts, villages, roads |
+| **2** | Open **Risk Map**, click a red or orange zone | Rainfall, soil moisture, movement, score and explanation |
+| **3** | Open **Demo Scenarios** → **Extreme Rainfall** | Sensors, scores and map change automatically |
+| **4** | Open **Alerts** | A fresh **RED** alert |
+| **5** | **Block a road** | Reachability runs, a village turns **ISOLATED** |
+| **6** | Open **Field Operations** | Verify, alert, evacuate, inspect, pre-position |
+| **7** | Open **AI Insights** | Explainable risk factors, signal by signal |
 
-============================================================
+<br/>
 
-NO LOGIN / AUTHENTICATION
+## 💾 Offline-First, Local Data
 
-============================================================
+- Alerts, reports, scenario state and sensor state **persist locally**, so the demo keeps working without a backend or network after the first load.
+- Citizen reports carry a sync state: **OFFLINE CAPTURED**, **PENDING SYNC** or **SYNCED**.
+- Submitting a report saves it, puts it on the map, recalculates the local risk and can raise or update an alert.
 
-DO NOT create:
+<br/>
 
-- Login
+## 🧱 Tech Stack
 
-- Signup
+<div align="center">
 
-- Password
+![React](https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/-Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Leaflet](https://img.shields.io/badge/-Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)
+![Recharts](https://img.shields.io/badge/-Recharts-22B5BF?style=flat-square)
+![OpenStreetMap](https://img.shields.io/badge/-OpenStreetMap-7EBC6F?style=flat-square&logo=openstreetmap&logoColor=white)
 
-- OTP
+</div>
 
-- Authentication
+| Layer | Choice |
+|:--|:--|
+| **Frontend** | React + TypeScript |
+| **Styling** | Tailwind CSS, command-center look |
+| **Map** | Leaflet + OpenStreetMap |
+| **Charts** | Recharts |
+| **Risk engine** | Deterministic TypeScript scoring module |
+| **Connectivity** | BFS reachability over a small demo road graph |
+| **Storage** | Local persistence (no external backend) |
+| **Data** | JSON and CSV seed files |
 
-- Registration
+<br/>
 
-- Protected routes
+## 🧾 Data Sources
 
-- Authentication redirects
+| Source | Used for | Type |
+|:--|:--|:--|
+| **OGD India** (data.gov.in) | Historical rainfall and soil-moisture reference | 🟢 **REAL REFERENCE DATA** |
+| **IMD** | Meteorological reference | 🟢 **REAL REFERENCE DATA** |
+| **OpenStreetMap** | Base map and road/network demonstration | 🟢 **REAL REFERENCE DATA** |
+| **Synthetic simulator** | Sensors, ground displacement, reports, alerts, scenarios | 🟠 **SIMULATED DEMO DATA** |
 
-- User credential forms
+> *Demo data · Historical OGD references + simulated live feeds*
 
-The application must open DIRECTLY on the Giri-Raksha
+<br/>
 
-Overview dashboard.
+## 🚀 Run It
 
-Use this exact status label somewhere in the interface:
+**Prerequisites:** Node.js and npm ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)).
 
-"SIH prototype · No-login demonstration mode"
-
-If an operator identity is needed for realism, display a
-
-SIMULATED identity only:
-
-"Aditi Chhetri — District Control Room Operator"
-
-Clearly label it as simulated/non-authenticated.
-
-============================================================
-
-PRIMARY USER
-
-============================================================
-
-Design primarily for:
-
-District Control Room Operator
-
-Secondary conceptual users:
-
-- Field Officer
-
-- Disaster Management Authority
-
-- Village Volunteer
-
-Do not build separate authentication flows for these roles.
-
-A simple demo-role selector is acceptable if useful.
-
-============================================================
-
-PRIMARY NAVIGATION
-
-============================================================
-
-Create:
-
-1. Overview
-
-2. Risk Map
-
-3. Alerts
-
-4. Incidents
-
-5. Field Operations
-
-6. AI Insights
-
-7. Reports
-
-8. Settings
-
-Overview must be the startup page.
-
-============================================================
-
-MODULE 1 — OVERVIEW DASHBOARD
-
-============================================================
-
-Create an operational disaster-control dashboard.
-
-Top KPI cards:
-
-- Active Alerts
-
-- Critical Zones
-
-- Villages At Risk
-
-- Roads At Risk
-
-- Isolated Villages
-
-- Active Sensors
-
-Example realistic demo values may be used initially,
-
-but they MUST be generated from the dataset.
-
-Do not hardcode the KPI numbers separately from the dataset.
-
-Main dashboard sections:
-
-A. LIVE RISK MAP
-
-B. ACTIVE ALERTS
-
-C. RAINFALL TREND
-
-D. SENSOR HEALTH
-
-E. VILLAGE ISOLATION
-
-F. RESPONSE PRIORITY
-
-The dashboard should immediately communicate:
-
-"What requires action right now?"
-
-============================================================
-
-MODULE 2 — GIS RISK MAP
-
-============================================================
-
-Use an actual interactive map.
-
-Preferred:
-
-React + Leaflet/OpenStreetMap
-
-Display:
-
-- Villages
-
-- Roads
-
-- Rivers where practical
-
-- Risk zones
-
-- Sensor locations
-
-- Citizen reports
-
-- District/HQ/hospital locations
-
-Risk colors:
-
-BLUE   = Normal
-
-YELLOW = Watch / elevated risk
-
-ORANGE = High risk
-
-RED    = Critical
-
-Do not use excessive visual clutter.
-
-Clicking a risk zone should open a detailed panel.
-
-The panel should show:
-
-- Location
-
-- Risk level
-
-- Risk score
-
-- Rainfall
-
-- Soil moisture
-
-- Ground displacement
-
-- Water level
-
-- Recent reports
-
-- Last updated
-
-- Main risk factors
-
-- Recommended action
-
-============================================================
-
-MODULE 3 — RISK ENGINE
-
-============================================================
-
-Implement a transparent deterministic risk-scoring engine.
-
-Do NOT pretend that an advanced ML model is running unless
-
-there is actually a trained model.
-
-For MVP use an explainable weighted scoring model.
-
-Example:
-
-Rainfall contribution       = 30%
-
-Soil moisture contribution = 20%
-
-Ground movement             = 25%
-
-Water level/rise            = 15%
-
-Citizen/field reports      = 10%
-
-Normalize each signal to 0–100.
-
-Calculate:
-
-risk_score =
-
-    rainfall_score * 0.30 +
-
-    soil_score * 0.20 +
-
-    movement_score * 0.25 +
-
-    water_score * 0.15 +
-
-    report_score * 0.10
-
-Convert to:
-
-0–24   = BLUE
-
-25–49  = YELLOW
-
-50–74  = ORANGE
-
-75–100 = RED
-
-Show the calculation/explanation to the user.
-
-Example:
-
-"Risk score: 82/100"
-
-"Primary drivers:
-
-• Extreme rainfall
-
-• Rising soil moisture
-
-• Accelerating ground displacement"
-
-This makes the system explainable.
-
-============================================================
-
-MODULE 4 — TWO RISK ENGINES
-
-============================================================
-
-Do NOT merge landslide and flash-flood logic into one
-
-meaningless score.
-
-Create two conceptual engines.
-
-------------------------------------
-
-LANDSLIDE ENGINE
-
-------------------------------------
-
-Inputs:
-
-- Rainfall intensity
-
-- Rainfall duration
-
-- Soil moisture
-
-- Ground displacement
-
-- Historical/site risk
-
-Output:
-
-Landslide risk score + severity
-
-------------------------------------
-
-FLASH-FLOOD ENGINE
-
-------------------------------------
-
-Inputs:
-
-- Rainfall
-
-- Water level
-
-- Water-level rise rate
-
-- Catchment risk
-
-Output:
-
-Flood risk score + severity
-
-Both engines use:
-
-BLUE → YELLOW → ORANGE → RED
-
-============================================================
-
-MODULE 5 — SCENARIO SIMULATOR
-
-============================================================
-
-THIS IS ONE OF THE MOST IMPORTANT MVP FEATURES.
-
-Create a "Simulate Event" control.
-
-Provide scenarios:
-
-1. Normal Conditions
-
-2. Heavy Rainfall
-
-3. Extreme Rainfall
-
-4. Slope Movement Detected
-
-5. Flash Flood Rising
-
-6. Road Blockage
-
-7. Village Isolation
-
-When the user selects a scenario:
-
-DO NOT merely change text.
-
-Actually update:
-
-- Sensor values
-
-- Risk score
-
-- Map severity
-
-- Alert count
-
-- affected villages
-
-- road status
-
-- response priority
-
-- recommended action
-
-Example:
-
-Scenario:
-
-"Extreme Rainfall"
-
-System changes:
-
-Rainfall → 145 mm / 24h
-
-Soil moisture → 91%
-
-Ground displacement → elevated
-
-Risk score → 84
-
-Severity → RED
-
-Then automatically:
-
-- Create critical alert
-
-- Highlight affected zone
-
-- Mark vulnerable road
-
-- Check village connectivity
-
-- Update response priority
-
-- Recommend evacuation/pre-positioning
-
-============================================================
-
-MODULE 6 — ALERT ENGINE
-
-============================================================
-
-Create realistic alerts.
-
-Every alert must contain:
-
-- Alert ID
-
-- Severity
-
-- Location
-
-- Trigger
-
-- Timestamp
-
-- Affected villages
-
-- Recommended action
-
-- Status
-
-Example:
-
-GR-AL-0042
-
-RED
-
-Location:
-
-Mawphu Slope Cluster
-
-Trigger:
-
-Extreme rainfall + accelerating ground movement
-
-Affected:
-
-3 villages
-
-1 road segment
-
-Recommended action:
-
-"Initiate field verification and prepare evacuation
-
-route clearance."
-
-Status:
-
-ACTIVE / ACKNOWLEDGED / RESOLVED
-
-============================================================
-
-ALERT CASCADE
-
-============================================================
-
-Represent the conceptual alert chain:
-
-State Authority
-
-      ↓
-
-District Control Room
-
-      ↓
-
-Block / Panchayat
-
-      ↓
-
-Village Volunteer
-
-For MVP, simulate the cascade.
-
-Show:
-
-"Alert dispatched to District Control Room"
-
-"Village notification queued"
-
-"Field verification requested"
-
-Do not claim actual government SMS delivery unless
-
-a real SMS service is genuinely connected.
-
-If SMS is simulated, label it:
-
-"SIMULATED SMS"
-
-============================================================
-
-MODULE 7 — VILLAGE ISOLATION DETECTION
-
-============================================================
-
-This should be a signature feature.
-
-Represent the road network as a graph.
-
-Nodes:
-
-- Villages
-
-- Junctions
-
-- District HQ
-
-- Hospital
-
-Edges:
-
-- Road segments
-
-Statuses:
-
-CONNECTED
-
-AT RISK
-
-ISOLATED
-
-When a road is blocked or becomes critically risky:
-
-1. Mark road segment affected
-
-2. Run graph reachability
-
-3. Check whether each village can still reach
-
-   the nearest district HQ/hospital
-
-4. If no path exists:
-
-   mark village as ISOLATED
-
-Example:
-
-Village: Nongriat
-
-Status: ISOLATED
-
-Reason:
-
-"Only connecting road segment R-17 is blocked."
-
-Alternative route:
-
-"None detected."
-
-Recommended action:
-
-"Deploy field team / establish emergency communication."
-
-IMPORTANT:
-
-Do not simply hardcode "isolated" labels.
-
-The demo should contain a small road graph and
-
-actually perform the connectivity calculation.
-
-============================================================
-
-MODULE 8 — CITIZEN / FIELD REPORTING
-
-============================================================
-
-Create a lightweight report form.
-
-Fields:
-
-- Reporter type
-
-- Location
-
-- Incident type
-
-- Severity
-
-- Description
-
-- Optional image placeholder/upload
-
-- Timestamp
-
-Incident types:
-
-- Road Blockage
-
-- Landslide
-
-- Flash Flood
-
-- Crack Detected
-
-- Water Level Rise
-
-- Other
-
-On submission:
-
-- Add report to local database/state
-
-- Show it on map
-
-- Recalculate affected location risk
-
-- Recalculate road/village status where applicable
-
-- Create or update alert if thresholds are crossed
-
-Show:
-
-"Offline captured"
-
-or
-
-"Synced"
-
-as appropriate.
-
-This demonstrates the offline-first concept without
-
-pretending to have a full production mobile network.
-
-============================================================
-
-MODULE 9 — SENSOR MONITORING
-
-============================================================
-
-Create realistic simulated sensor streams.
-
-Sensor types:
-
-- Rain Gauge
-
-- Soil Moisture
-
-- Tiltmeter
-
-- GNSS/ground displacement
-
-- Water Level Gauge
-
-Each sensor should have:
-
-- Sensor ID
-
-- Location
-
-- Current value
-
-- Unit
-
-- Status
-
-- Last update
-
-- Battery/health
-
-Example:
-
-RG-014
-
-Rain Gauge
-
-142 mm/24h
-
-CRITICAL
-
-Last update: 2 min ago
-
-Clearly label the overall stream:
-
-"SIMULATED SENSOR FEED"
-
-Values should be deterministic enough that the
-
-screen recording behaves consistently.
-
-============================================================
-
-MODULE 10 — AI INSIGHTS
-
-============================================================
-
-Do not create fake claims such as:
-
-"AI predicts landslide with 99.8% accuracy"
-
-unless there is actual validated model evidence.
-
-Instead show:
-
-"Explainable Risk Analysis"
-
-Example:
-
-Risk Score: 82
-
-Contributing factors:
-
-Rainfall          ██████████  92
-
-Ground Movement   █████████   86
-
-Soil Moisture     █████████   89
-
-Water Level       ██████      61
-
-System interpretation:
-
-"High rainfall combined with elevated soil moisture and
-
-accelerating ground displacement has pushed this zone
-
-into RED risk."
-
-If a real ML model is later integrated, provide a separate
-
-"ML refinement" layer.
-
-============================================================
-
-DATA STRATEGY
-
-============================================================
-
-Use a hybrid data strategy.
-
-PRIORITY 1:
-
-Use authentic Open Government Data where practical.
-
-Source:
-
-Open Government Data Platform India
-
-https://data.gov.in/
-
-Relevant datasets to investigate/use include:
-
-- Rainfall data
-
-- Soil moisture data
-
-- Disaster/landslide/flood statistics
-
-- River/water-resource datasets
-
-- Relevant regional/environmental datasets
-
-For example, data.gov.in provides an "Rainfall in India"
-
-catalog containing historical rainfall resources from IMD,
-
-including North East India rainfall resources.
-
-It also provides district-level soil-moisture datasets.
-
-Use actual dataset metadata in the application where
-
-appropriate.
-
-Do NOT imply that old historical data is a live sensor feed.
-
-Label it appropriately:
-
-"Historical reference data — OGD India / IMD"
-
-PRIORITY 2:
-
-Create realistic synthetic data for things that cannot
-
-reasonably be available live during the demo:
-
-- Sensor readings
-
-- Ground displacement
-
-- Citizen reports
-
-- Road blockage events
-
-- Alert events
-
-- Scenario simulations
-
-Label synthetic streams clearly.
-
-============================================================
-
-DATASET REQUIREMENT
-
-============================================================
-
-Create a local seed dataset containing approximately:
-
-10–15 villages
-
-10–20 road segments
-
-10–15 sensors
-
-10–15 alerts
-
-10–15 citizen reports
-
-10–15 sensor observations
-
-5–10 historical/reference records
-
-Cover edge cases:
-
-1. Normal
-
-2. Elevated
-
-3. High risk
-
-4. Critical
-
-5. Sensor offline
-
-6. Missing reading
-
-7. Stale reading
-
-8. Road blocked
-
-9. Village isolated
-
-10. False-alarm/low-confidence case
-
-Do not generate random nonsense.
-
-Use realistic North Eastern Indian place names,
-
-but clearly identify synthetic demo records.
-
-============================================================
-
-DATA MODEL
-
-============================================================
-
-Create these entities:
-
-Village
-
-{
-
-  id,
-
-  name,
-
-  district,
-
-  state,
-
-  latitude,
-
-  longitude,
-
-  population,
-
-  riskLevel,
-
-  connectivityStatus
-
-}
-
-RoadSegment
-
-{
-
-  id,
-
-  fromNode,
-
-  toNode,
-
-  status,
-
-  riskLevel,
-
-  lastUpdated
-
-}
-
-Sensor
-
-{
-
-  id,
-
-  type,
-
-  location,
-
-  latitude,
-
-  longitude,
-
-  value,
-
-  unit,
-
-  status,
-
-  lastUpdated
-
-}
-
-RiskObservation
-
-{
-
-  id,
-
-  locationId,
-
-  rainfall,
-
-  soilMoisture,
-
-  groundMovement,
-
-  waterLevel,
-
-  waterRiseRate,
-
-  citizenReports,
-
-  riskScore,
-
-  severity,
-
-  timestamp
-
-}
-
-Alert
-
-{
-
-  id,
-
-  severity,
-
-  location,
-
-  trigger,
-
-  affectedVillages,
-
-  recommendedAction,
-
-  timestamp,
-
-  status
-
-}
-
-CitizenReport
-
-{
-
-  id,
-
-  type,
-
-  location,
-
-  severity,
-
-  description,
-
-  timestamp,
-
-  syncStatus
-
-}
-
-============================================================
-
-LOCAL DATABASE
-
-============================================================
-
-Use a lightweight local persistence layer.
-
-Preferred:
-
-SQLite
-
-OR
-
-IndexedDB/localStorage if the chosen frontend architecture
-
-makes SQLite unnecessarily heavy.
-
-The database must support:
-
-CREATE
-
-READ
-
-UPDATE
-
-DELETE
-
-for:
-
-- alerts
-
-- incidents
-
-- reports
-
-- simulated sensor readings
-
-Seed the database automatically when the application
-
-starts for the first time.
-
-The demo must continue working without an external backend.
-
-============================================================
-
-REALISTIC DEMO DATA
-
-============================================================
-
-Create realistic data representing a pilot district
-
-in the North Eastern Region.
-
-Use:
-
-- Realistic district/village names
-
-- Realistic rainfall ranges
-
-- Realistic sensor units
-
-- Realistic timestamps
-
-- Realistic road conditions
-
-- Realistic disaster terminology
-
-But do NOT falsely represent synthetic measurements
-
-as actual live measurements.
-
-Use a small label:
-
-"Demo data · Historical OGD references + simulated live feeds"
-
-============================================================
-
-OFFLINE-FIRST BEHAVIOUR
-
-============================================================
-
-The prototype should continue functioning if the network
-
-is unavailable after initial load.
-
-Persist:
-
-- alerts
-
-- reports
-
-- scenario state
-
-- sensor state
-
-locally.
-
-For citizen reports:
-
-Status examples:
-
-OFFLINE CAPTURED
-
-SYNCED
-
-PENDING SYNC
-
-This demonstrates the intended offline-first architecture.
-
-============================================================
-
-REPORTS
-
-============================================================
-
-Create a simple Reports page.
-
-Include:
-
-- Active risk summary
-
-- Alert history
-
-- Affected villages
-
-- Road status
-
-- Sensor anomalies
-
-- Response actions
-
-Allow:
-
-"Export Demo Report"
-
-Generate a simple CSV or printable report.
-
-Do not build a complex reporting engine.
-
-============================================================
-
-UI / UX DIRECTION
-
-============================================================
-
-Design language:
-
-Government disaster-response command center.
-
-NOT:
-
-- Generic SaaS dashboard
-
-- Cryptocurrency dashboard
-
-- Neon cyberpunk UI
-
-- Gaming UI
-
-- Excessively futuristic AI interface
-
-Visual priorities:
-
-- High information density
-
-- Clear hierarchy
-
-- Strong map visualization
-
-- Fast scanning
-
-- Accessible typography
-
-- Clear severity indicators
-
-- Minimal animations
-
-- Operational feel
-
-Use:
-
-- Deep neutral/navy interface
-
-- White/light cards where appropriate
-
-- Red for critical
-
-- Orange for high
-
-- Yellow for warning
-
-- Blue/green for normal
-
-Do not rely on color alone.
-
-Always pair severity colors with:
-
-ICON + TEXT + STATUS.
-
-============================================================
-
-OVERVIEW LAYOUT
-
-============================================================
-
-HEADER
-
-GIRI-RAKSHA
-
-AI-Based Early Warning & Landslide Risk Monitoring
-
-"SIH prototype · No-login demonstration mode"
-
-Simulated operator:
-
-Aditi Chhetri
-
-District Control Room Operator
-
-LEFT SIDEBAR
-
-Overview
-
-Risk Map
-
-Alerts
-
-Incidents
-
-Field Operations
-
-AI Insights
-
-Reports
-
-Settings
-
-MAIN AREA
-
-Top:
-
-6 KPI cards
-
-Below:
-
-Large interactive Risk Map
-
-Right side:
-
-Active Critical Alerts
-
-Below:
-
-Rainfall Trend
-
-Risk Trend
-
-Sensor Health
-
-Bottom:
-
-Village Isolation
-
-Response Priority
-
-============================================================
-
-INTERACTION REQUIREMENTS
-
-============================================================
-
-Every major interaction must update the system.
-
-Examples:
-
-Click a risk zone
-
-→ open details
-
-Click a village
-
-→ show risk + connectivity
-
-Click road
-
-→ show road condition
-
-Trigger extreme rainfall
-
-→ update sensors
-
-→ update risk
-
-→ update map
-
-→ generate alert
-
-→ check isolation
-
-Block a road
-
-→ run reachability algorithm
-
-→ update affected villages
-
-Submit citizen report
-
-→ save report
-
-→ update map
-
-→ recalculate risk
-
-Acknowledge alert
-
-→ change alert status
-
-Resolve incident
-
-→ remove from active queue
-
-→ preserve history
-
-============================================================
-
-DEMO SCENARIOS
-
-============================================================
-
-Provide a visible "Demo Scenarios" button.
-
-Scenario 1:
-
-NORMAL DAY
-
-Expected:
-
-Mostly BLUE/YELLOW
-
-No critical alerts
-
-Villages connected
-
-Scenario 2:
-
-HEAVY RAINFALL
-
-Expected:
-
-Rainfall increases
-
-Risk increases
-
-Some zones become YELLOW/ORANGE
-
-Scenario 3:
-
-LANDSLIDE WARNING
-
-Expected:
-
-Ground movement increases
-
-Risk becomes ORANGE/RED
-
-Alert created
-
-Road becomes AT RISK
-
-Scenario 4:
-
-FLASH FLOOD
-
-Expected:
-
-Water level and rise rate increase
-
-Flood engine triggers
-
-Affected villages highlighted
-
-Scenario 5:
-
-ROAD BLOCKAGE + ISOLATION
-
-Expected:
-
-Road changes to BLOCKED
-
-Reachability algorithm runs
-
-Village becomes ISOLATED
-
-Response priority becomes CRITICAL
-
-============================================================
-
-JUDGE DEMO FLOW
-
-============================================================
-
-The application should support this exact demonstration:
-
-STEP 1
-
-Open application.
-
-Immediately show Overview.
-
-Judge sees:
-
-- current risk
-
-- map
-
-- alerts
-
-- villages
-
-- roads
-
-STEP 2
-
-Open Risk Map.
-
-Click a RED/ORANGE zone.
-
-Show:
-
-- rainfall
-
-- soil moisture
-
-- ground movement
-
-- risk score
-
-- explanation
-
-STEP 3
-
-Open Demo Scenario.
-
-Select:
-
-"Extreme Rainfall"
-
-Show system changing automatically.
-
-STEP 4
-
-Open Alerts.
-
-Show newly generated RED alert.
-
-STEP 5
-
-Block a road.
-
-Run connectivity detection.
-
-Show:
-
-Village → ISOLATED
-
-STEP 6
-
-Open Field Operations.
-
-Show recommended response:
-
-- verify site
-
-- alert village
-
-- prepare evacuation
-
-- inspect road
-
-- pre-position response team
-
-STEP 7
-
-Open AI Insights.
-
-Show explainable risk factors.
-
-The judge should understand the complete
-
-data → intelligence → action loop.
-
-============================================================
-
-TRUST / HONESTY REQUIREMENTS
-
-============================================================
-
-This is extremely important.
-
-NEVER claim:
-
-- Live ISRO satellite feed if not connected
-
-- Live IMD API if not connected
-
-- Real government SMS if not connected
-
-- Real physical sensors if simulated
-
-- Production ML accuracy if not validated
-
-- Real government deployment
-
-- Real-time field data if synthetic
-
-Instead display small source/status labels such as:
-
-"OGD India reference data"
-
-"Historical IMD dataset"
-
-"Simulated sensor feed"
-
-"Demo road network"
-
-"Prototype risk engine"
-
-"Simulated alert"
-
-This increases credibility instead of reducing it.
-
-============================================================
-
-TECHNICAL STACK
-
-============================================================
-
-Preferred:
-
-Frontend:
-
-React + TypeScript
-
-UI:
-
-Tailwind CSS
-
-Maps:
-
-Leaflet + OpenStreetMap
-
-Charts:
-
-Recharts
-
-Persistence:
-
-SQLite / IndexedDB / localStorage
-
-Data:
-
-JSON + CSV seed files
-
-Risk engine:
-
-TypeScript deterministic scoring module
-
-Graph:
-
-BFS/DFS/Dijkstra for reachability/path checking
-
-Architecture:
-
-components/
-
-pages/
-
-data/
-
-services/
-
-engine/
-
-utils/
-
-types/
-
-Keep the architecture simple.
-
-Do not introduce unnecessary microservices,
-
-Kubernetes, complex cloud infrastructure,
-
-authentication systems, or external dependencies.
-
-============================================================
-
-PERFORMANCE
-
-============================================================
-
-The MVP must:
-
-- Load quickly
-
-- Work on a normal laptop
-
-- Work without expensive APIs
-
-- Work without GPU
-
-- Handle the complete demo locally
-
-- Avoid unnecessary network requests
-
-The map and dashboard should remain responsive.
-
-============================================================
-
-SOURCE / DATA TRANSPARENCY
-
-============================================================
-
-Create a small "Data Sources" section.
-
-Example:
-
-OGD India
-
-Historical rainfall/reference datasets
-
-IMD
-
-Meteorological reference
-
-OpenStreetMap
-
-Road/network demonstration data
-
-Synthetic simulator
-
-Sensor/alert/event data
-
-Every source must be clearly distinguished as:
-
-REAL REFERENCE DATA
-
-or
-
-SIMULATED DEMO DATA
-
-============================================================
-
-FINAL ACCEPTANCE TEST
-
-============================================================
-
-Before considering the MVP complete, verify:
-
-[ ] App opens directly to Overview
-
-[ ] No login exists
-
-[ ] No authentication exists
-
-[ ] Dashboard has realistic populated data
-
-[ ] Map works
-
-[ ] Risk zones work
-
-[ ] Risk score is calculated
-
-[ ] Landslide engine works
-
-[ ] Flood engine works
-
-[ ] Alerts are generated
-
-[ ] Alerts can be acknowledged
-
-[ ] Citizen report can be created
-
-[ ] Sensor simulation works
-
-[ ] Road blockage works
-
-[ ] Village isolation is algorithmically calculated
-
-[ ] Scenario simulator works
-
-[ ] Data persists locally
-
-[ ] Offline report state works
-
-[ ] Reports can be exported
-
-[ ] Historical/reference data is distinguished from simulated data
-
-[ ] No fake claims of live government integrations
-
-[ ] No empty placeholder sections
-
-[ ] No broken buttons
-
-[ ] No console errors
-
-[ ] Demo can be completed in under 3 minutes
-
-============================================================
-
-FINAL PRODUCT GOAL
-
-============================================================
-
-The finished MVP should make a judge think:
-
-"I can see exactly how this system would operate."
-
-The prototype must demonstrate:
-
-DATA
-
-↓
-
-RISK ANALYSIS
-
-↓
-
-GIS VISUALIZATION
-
-↓
-
-EARLY WARNING
-
-↓
-
-ALERT CASCADE
-
-↓
-
-ROAD CONNECTIVITY
-
-↓
-
-VILLAGE ISOLATION
-
-↓
-
-FIELD ACTION
-
-Do not optimize for the number of features.
-
-Optimize for:
-
-REALISM
-
-CLARITY
-
-EXPLAINABILITY
-
-WORKING INTERACTIONS
-
-DEMO RELIABILITY
-
-HONEST REPRESENTATION OF WHAT IS BUILT
-
-This is a functional SIH MVP, not a static UI mockup.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://giri-raksha-guardian.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/62fa26d7-e093-4184-a19f-d5ce0572c87a).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
+```bash
 git clone <this-repository-url>
 cd <repository-name>
 npm i
 npm run dev
 ```
+
+Or just open the **[live app](https://giri-raksha-guardian.lovable.app)**.
+
+<details>
+<summary><b>🛠️ Continue building in Lovable</b></summary>
+
+<br/>
+
+This project was built with [Lovable](https://lovable.dev). Continue developing it in the [Lovable editor](https://lovable.dev/projects/62fa26d7-e093-4184-a19f-d5ce0572c87a). Every change made in Lovable is committed to this repository, and changes pushed to `main` sync back into Lovable.
+
+</details>
+
+<br/>
+
+<div align="center">
+
+### ⭐ If Giri-Raksha helps you picture safer hills, drop a star! ⭐
+
+*Built for Smart India Hackathon. Honest about what is real, clear about what is simulated.*
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:e8a23a,35:c9d6c0,70:2f6f4f,100:0f2a1d&height=110&section=footer" width="100%" />
+
+</div>
